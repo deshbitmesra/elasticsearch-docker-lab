@@ -1,0 +1,267 @@
+GET /
+GET /_cluster/health
+GET /_cat/nodes?v
+GET /_cat/indices?v
+
+GET /_cat/shards?v
+GET /_cluster/allocation/explain
+PUT /employees/_settings
+{
+  "number_of_replicas": 0
+}
+
+##Module 2 -START
+################################
+################################
+################################
+################################
+PUT /books/_doc/1
+{
+  "title": "Spring Boot",
+  "author": "John",
+  "category": "Technology"
+}
+
+PUT /books/_doc/101
+{
+    "title": "Spring Boot",
+    "author": "John",
+    "catagory": "Technology"
+}
+
+POST /books/_doc
+{
+    "title": "Elasticsearch",
+    "author": "David",
+    "category": "Database"
+}
+
+GET /books/_search
+{
+    "query": {
+        "match_all": {}
+    }
+}
+
+#1. Retrieve a document using its ID
+GET /books/_doc/101
+#2. Retrieve a non-existing document
+GET /books/_doc/102
+#3. GET vs SEARCH – Important distinction
+GET /books/_doc/1
+GET /books/_search
+#Module 2 – Exercise 3: UPDATE API | Full document replacement vs Partial document update
+
+#Approach A: PUT – Full document replacement
+PUT /books/_doc/1
+{
+    "title": "Basic LLM",
+    "category": "AI" 
+}
+
+#Approach B: POST – Partial document update
+POST /books/_update/1
+{
+    "doc": {
+        "author": "Desh Deepak"
+    }
+}
+GET /books/_doc/1
+GET /books
+GET /books/_search
+
+PUT /books/_doc/2
+{
+    "title": "Law of motion",
+    "author": "Sir Isac Newton",
+    "category": "Physics"
+}
+
+GET /books/_search
+{
+    "query": {
+        "match_all": {
+
+        }
+    }
+}
+
+POST /books/_update/2
+{
+    "doc": {
+        "title": "Principia Mathematica"
+    }
+}
+GET /books/_doc/2
+
+##4. Production scenario – Content indexing
+
+    ##Module 2 – Exercise 4: DELETE API
+DELETE /books/_doc/nuLFoqIB84ROB6CGaUm0
+GET /books/_search
+GET /books/_doc/nuLFoqIB84ROB6CGaUm0
+
+DELETE /books/_doc/nuLFoqIB84ROB6CGaUm0
+
+POST /books/_update/1
+{
+    "doc": {
+        "status": "Draft"
+    }
+}
+POST /books/_update/101
+{
+    "doc": {
+        "status": "In Progress"
+    }
+}
+POST /books/_update/2
+{
+    "doc": {
+        "status": "Draft"
+    }
+}
+
+GET /books/_search
+#DELETE /books/_doc/1	One document
+#DELETE /books	Entire index
+#POST /books/_delete_by_query	Documents matching a query
+GET /books/_search
+{
+  "query": {
+    "term": {
+      "status.keyword": "Draft"
+    }
+  }
+}
+
+
+GET /books/_search
+{
+  "_source": ["status"],
+  "query": {
+    "match_all": {}
+  }
+}
+
+POST /books/_delete_by_query?refresh=true
+{
+  "query": {
+    "term": {
+      "status.keyword": "Draft"
+    }
+  }
+}
+
+##Bulk API
+POST /books/_bulk
+{"index":{"_id":"201"}}{"title":"Microservices with Spring Boot","author":"John","category":"Technology","status":"Published"}{"index":{"_id":"202"}}{"title":"Elasticsearch in Action","author":"Desh","category":"Technology","status":"Draft"}
+
+####Module 2 – Refresh API and Near-Real-Time (NRT) Search.
+POST /books/_doc/902?refresh=wait_for
+{
+  "title": "Spring Boot and Elasticsearch",
+  "author": "Desh",
+  "category": "Technology",
+  "status": "Published"
+}
+
+GET /books/_search
+{
+  "query": {
+    "ids": {
+      "values": ["902"]
+    }
+  }
+}
+
+##Module 2 - END
+################################
+################################
+################################
+################################
+
+
+##Module 3 - Starts
+#Elasticsearch – Module 3: Mapping and Data Modelling
+################################
+################################
+################################
+################################
+PUT /cms-dynamic
+
+GET /cms-dynamic/_mapping
+
+POST cms-dynamic/_doc/1
+{
+  "contentId": "CNT-1001",
+  "title": "Spring Boot Security",
+  "status": "COMPLETED",
+  "createdDate": "2026-12-22T10:00:00",
+  "views": 150
+}
+
+
+
+
+
+
+
+
+
+# Welcome to the Dev Tools Console!
+#
+# You can use Console to explore the Elasticsearch API. See the Elasticsearch API reference to learn more:
+# https://www.elastic.co/guide/en/elasticsearch/reference/current/rest-apis.html
+#
+# Here are a few examples to get you started.
+
+
+# Create an index
+PUT /my-index
+
+
+# Add a document to my-index
+POST /my-index/_doc
+{
+    "id": "park_rocky-mountain",
+    "title": "Rocky Mountain",
+    "description": "Bisected north to south by the Continental Divide, this portion of the Rockies has ecosystems varying from over 150 riparian lakes to montane and subalpine forests to treeless alpine tundra."
+}
+
+
+# Perform a search in my-index
+GET /my-index/_search?q="rocky mountain"
+
+
+GET /
+
+PUT /employees
+GET /_cat/indices?v
+
+POST /employees/_doc/1
+{
+  "employeeId": 101,
+  "name": "Rahul Sharma",
+  "department": "Engineering",
+  "designation": "Software Engineer",
+  "salary": 85000,
+  "city": "Bangalore"
+}
+GET /employees/_doc/1
+
+GET /employees/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+GET /employees/_search
+{
+  "query": {
+    "match": {
+      "department": "Engineering"
+    }
+  }
+}
